@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"http://localhost:8000/api/categories\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(f\\\\\"{c['l1']}: \\\\${c['spend']:,}\\\\\"\\) for c in d['categories']]\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/review-queue/rq-001/correct -H 'Content-Type: application/json' -d '{\"correction\": \"IT Services > Managed Services\", \"reviewer\": \"jane.doe\"}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s \"http://localhost:8000/api/insights/proactive\")",
+      "Bash(curl:*)",
+      "Bash(pkill -f \"uvicorn app.main:app\")",
+      "Bash(.venv/bin/uvicorn app.main:app --port 8000 --log-level error)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('EMEA vendors:', [v['name'] for v in d['vendors']]\\)\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('Medium risk:', [v['name'] for v in d['vendors']]\\)\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('Search cisco:', [v['name'] for v in d['vendors']]\\)\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('18m points:', len\\(d['series']\\), '| window:', d['window']\\)\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('EMEA contracts:', [c['supplier'] for c in d['contracts']]\\)\")",
+      "Bash(python3 -c ':*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(.venv/bin/python -c \"from app.main import app; from app.data.seed import SUPPLIERS, CONTRACTS, CATEGORIES; print\\('Backend imports OK'\\); print\\(f'Suppliers: {len\\(SUPPLIERS\\)}, Contracts: {len\\(CONTRACTS\\)}, Categories: {len\\(CATEGORIES\\)}'\\)\")",
+      "Bash(npx vite:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
