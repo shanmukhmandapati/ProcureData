@@ -28,10 +28,11 @@ export function SpendAnalytics() {
   const { data: categories } = useCategories()
   const { data: monthlySpend } = useMonthlySpend()
 
-  const displayCategories = (categories ?? SEED_CATEGORIES).sort((a, b) =>
+  const displayCategories = [...(categories ?? SEED_CATEGORIES)].sort((a, b) =>
     sortBy === 'spend' ? b.spend - a.spend : a.coverage - b.coverage
   )
   const displaySpend = monthlySpend ?? SEED_MONTHLY_SPEND
+  const maxCategorySpend = Math.max(...displayCategories.map((c) => c.spend))
 
   return (
     <div className="h-full overflow-y-auto bg-[var(--bg)]">
@@ -93,8 +94,7 @@ export function SpendAnalytics() {
 
             <div className="space-y-2">
               {displayCategories.map((cat) => {
-                const maxSpend = Math.max(...displayCategories.map((c) => c.spend))
-                const pct = (cat.spend / maxSpend) * 100
+                const pct = (cat.spend / maxCategorySpend) * 100
                 const isUnclassified = cat.l1.includes('Unclassified') || cat.coverage < 50
 
                 return (

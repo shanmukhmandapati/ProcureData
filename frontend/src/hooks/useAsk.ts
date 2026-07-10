@@ -65,6 +65,44 @@ function buildConsolidationViz(): InlineVizData {
   }
 }
 
+const FOLLOW_UP_MAP: Record<string, string[]> = {
+  'top-vendors': [
+    'Which of these vendors have contracts expiring soon?',
+    'Show Microsoft spend trend over the last 12 months',
+    'Are any of these vendors flagged as high risk?',
+    'Which top vendors have off-contract purchases?',
+    'Can we consolidate any of these suppliers?',
+  ],
+  'off-contract': [
+    'What is the total off-contract spend value globally?',
+    'Which categories have the highest off-contract exposure?',
+    'Show me contracts expiring in the next 6 months',
+    'Which vendors have no active contract at all?',
+    'What approval was in place for these off-contract purchases?',
+  ],
+  'consolidation': [
+    'What savings could we achieve by consolidating Ingram Micro?',
+    'Which consolidation opportunity has the fastest payback?',
+    'Show me SKU overlap between TD SYNNEX and Arrow',
+    'How many POs would be impacted by consolidation?',
+    'Which regions have the most distributor overlap?',
+  ],
+  'java': [
+    'What is the total spend on JAVA services this year?',
+    'Are all JAVA service vendors on contract?',
+    'Which regions have JAVA services coverage gaps?',
+    'Show me the approved vendor list for IT Services',
+    'How does JAVA services spend compare to last year?',
+  ],
+  'generic': [
+    'Break this down by region',
+    'Show me the trend over the last 12 months',
+    'Which vendors are driving this spend?',
+    'Are there active contracts covering this area?',
+    'What is the off-contract exposure here?',
+  ],
+}
+
 function buildAnswerMeta(queryType: string, _region?: string): AnswerMeta {
   return {
     confidence: queryType === 'generic' ? 'Medium' : 'High',
@@ -82,6 +120,7 @@ function buildAnswerMeta(queryType: string, _region?: string): AnswerMeta {
       { label: 'Contract', index: 2, source: 'Contract Intelligence — Active contracts' },
       { label: 'Supplier', index: 3, source: 'Supplier Master — Approved vendors' },
     ],
+    followUpQuestions: FOLLOW_UP_MAP[queryType] ?? FOLLOW_UP_MAP['generic'],
   }
 }
 

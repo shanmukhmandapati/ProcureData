@@ -151,6 +151,7 @@ export interface AnswerMeta {
   sources: SourceItem[]
   viz?: InlineVizData
   citations?: Citation[]
+  followUpQuestions?: string[]
 }
 
 export type ProgressStep =

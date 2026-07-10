@@ -9,6 +9,7 @@ interface ChatMessageProps {
   message: ChatMessageType
   onClarifyAnswer?: (answer: string) => void
   onRemove?: () => void
+  onFollowUp?: (question: string) => void
 }
 
 function RemoveBtn({ onRemove }: { onRemove?: () => void }) {
@@ -24,7 +25,7 @@ function RemoveBtn({ onRemove }: { onRemove?: () => void }) {
   )
 }
 
-export function ChatMessage({ message, onClarifyAnswer, onRemove }: ChatMessageProps) {
+export function ChatMessage({ message, onClarifyAnswer, onRemove, onFollowUp }: ChatMessageProps) {
   if (message.role === 'user') {
     return (
       <motion.div
@@ -80,6 +81,7 @@ export function ChatMessage({ message, onClarifyAnswer, onRemove }: ChatMessageP
           content={message.content}
           meta={message.meta}
           isStreaming={message.isStreaming}
+          onFollowUp={onFollowUp}
         />
       </div>
     )

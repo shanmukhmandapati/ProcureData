@@ -13,6 +13,7 @@ interface ChatLogProps {
   onClarifyAnswer: (answer: string) => void
   onRemoveMessage: (id: string) => void
   onClearAll: () => void
+  onSendMessage: (q: string) => void
 }
 
 export function ChatLog({
@@ -24,6 +25,7 @@ export function ChatLog({
   onClarifyAnswer,
   onRemoveMessage,
   onClearAll,
+  onSendMessage,
 }: ChatLogProps) {
   const bottomRef = useRef<HTMLDivElement>(null)
 
@@ -42,6 +44,7 @@ export function ChatLog({
             message={message}
             onClarifyAnswer={onClarifyAnswer}
             onRemove={() => onRemoveMessage(message.id)}
+            onFollowUp={onSendMessage}
           />
         ))}
 

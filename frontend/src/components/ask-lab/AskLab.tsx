@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Sparkles } from 'lucide-react'
 import { EmptyState } from './EmptyState'
 import { ChatLog } from './ChatLog'
 import { QueryComposer } from './QueryComposer'
@@ -43,6 +44,12 @@ export function AskLab({ pendingQuery, onQueryConsumed, onNewChat, initialSessio
     onNewChat?.()
   }
 
+  // Suggestions from the last completed answer
+  const lastAnswer = session?.messages.slice().reverse().find(
+    (m) => m.type === 'answer' && !m.isStreaming
+  )
+  const suggestions = lastAnswer?.meta?.followUpQuestions ?? []
+
   if (!hasSession) {
     return (
       <div className="h-full flex flex-col bg-[var(--bg)]">
@@ -82,7 +89,31 @@ export function AskLab({ pendingQuery, onQueryConsumed, onNewChat, initialSessio
           onClarifyAnswer={handleClarifyAnswer}
           onRemoveMessage={removeMessage}
           onClearAll={clearAllMessages}
+          onSendMessage={sendMessage}
         />
+      )}
+
+      {/* Suggested questions strip */}
+      {!isLoading && suggestions.length > 0 && (
+        <div className="flex-shrink-0 px-6 pt-3 border-t border-[var(--border)] bg-[var(--surface)]">
+          <div className="flex items-center gap-1.5 mb-2">
+            <Sparkles size={11} className="text-[var(--brand-blue)]" />
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
+              Suggested questions
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5 pb-2">
+            {suggestions.slice(0, 3).map((q) => (
+              <button
+                key={q}
+                onClick={() => sendMessage(q)}
+                className="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)] hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
 
       {/* Composer */}

@@ -1,66 +1,59 @@
-import { useQuery } from '@tanstack/react-query'
-import { api } from '../lib/api'
+import {
+  SEED_KPIS,
+  SEED_MONTHLY_SPEND,
+  SEED_SUPPLIERS,
+  SEED_CATEGORIES,
+  SEED_CONTRACTS,
+  SEED_INSIGHTS,
+  SEED_CHAT_HISTORY,
+  SEED_NOTIFICATIONS,
+} from '../lib/seed-data'
+import type {
+  KPI,
+  MonthlySpend,
+  Supplier,
+  Category,
+  Contract,
+  InsightCard,
+  ChatHistoryItem,
+  Notification,
+} from '../lib/types'
+
+// These hooks return seed data directly — no network calls needed for the demo.
+// The interface matches what components expect: { data: T }.
+
+function seedHook<T>(data: T): { data: T; isLoading: false; error: null } {
+  return { data, isLoading: false, error: null }
+}
 
 export function useKPIs() {
-  return useQuery({
-    queryKey: ['kpis'],
-    queryFn: api.getKPIs,
-    staleTime: 5 * 60 * 1000,
-  })
+  return seedHook<KPI[]>(SEED_KPIS)
 }
 
 export function useMonthlySpend() {
-  return useQuery({
-    queryKey: ['spend', 'monthly'],
-    queryFn: api.getMonthlySpend,
-    staleTime: 5 * 60 * 1000,
-  })
+  return seedHook<MonthlySpend[]>(SEED_MONTHLY_SPEND)
 }
 
 export function useSuppliers() {
-  return useQuery({
-    queryKey: ['suppliers'],
-    queryFn: api.getSuppliers,
-    staleTime: 5 * 60 * 1000,
-  })
+  return seedHook<Supplier[]>(SEED_SUPPLIERS)
 }
 
 export function useCategories() {
-  return useQuery({
-    queryKey: ['categories'],
-    queryFn: api.getCategories,
-    staleTime: 5 * 60 * 1000,
-  })
+  return seedHook<Category[]>(SEED_CATEGORIES)
 }
 
 export function useContracts() {
-  return useQuery({
-    queryKey: ['contracts'],
-    queryFn: api.getContracts,
-    staleTime: 5 * 60 * 1000,
-  })
+  return seedHook<Contract[]>(SEED_CONTRACTS)
 }
 
 export function useInsightCards() {
-  return useQuery({
-    queryKey: ['insights'],
-    queryFn: api.getInsights,
-    staleTime: 5 * 60 * 1000,
-  })
+  return seedHook<InsightCard[]>(SEED_INSIGHTS)
 }
 
 export function useChatHistory() {
-  return useQuery({
-    queryKey: ['chat', 'history'],
-    queryFn: api.getChatHistory,
-    staleTime: 60 * 1000,
-  })
+  return seedHook<ChatHistoryItem[]>(SEED_CHAT_HISTORY)
 }
 
 export function useNotifications() {
-  return useQuery({
-    queryKey: ['notifications'],
-    queryFn: api.getNotifications,
-    staleTime: 60 * 1000,
-  })
+  return seedHook<Notification[]>(SEED_NOTIFICATIONS)
 }

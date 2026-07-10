@@ -29,6 +29,11 @@ export function InsightsChatWidget() {
     setChatKey((k) => k + 1)
   }
 
+  const lastAnswer = session?.messages.slice().reverse().find(
+    (m) => m.type === 'answer' && !m.isStreaming
+  )
+  const suggestions = lastAnswer?.meta?.followUpQuestions ?? []
+
   const handleClose = () => {
     setOpen(false)
   }
@@ -145,6 +150,7 @@ export function InsightsChatWidget() {
                   onClarifyAnswer={handleClarifyAnswer}
                   onRemoveMessage={removeMessage}
                   onClearAll={clearAllMessages}
+                  onSendMessage={sendMessage}
                 />
               )}
 
@@ -156,6 +162,29 @@ export function InsightsChatWidget() {
                     currentStep={currentProgress}
                     completedSteps={completedSteps}
                   />
+                </div>
+              )}
+
+              {/* Suggested questions strip */}
+              {!isLoading && suggestions.length > 0 && (
+                <div className="flex-shrink-0 px-3 pt-2 border-t border-[var(--border)] bg-[var(--surface)]">
+                  <div className="flex items-center gap-1 mb-1.5">
+                    <Sparkles size={10} className="text-[var(--brand-blue)]" />
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
+                      Suggested
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1 pb-2">
+                    {suggestions.slice(0, 2).map((q) => (
+                      <button
+                        key={q}
+                        onClick={() => sendMessage(q)}
+                        className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)] hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
 

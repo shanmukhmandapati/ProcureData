@@ -1,5 +1,4 @@
-import { Download, RefreshCw } from 'lucide-react'
-import { useState } from 'react'
+import { Download } from 'lucide-react'
 import { InsightCard } from '../shared/InsightCard'
 import { KPITile } from '../shared/KPITile'
 import { SpendTrendChart } from './charts/SpendTrendChart'
@@ -11,13 +10,9 @@ export function CommandCentre() {
   const { data: kpis } = useKPIs()
   const { data: insights } = useInsightCards()
   const { data: monthlySpend } = useMonthlySpend()
-  const [showExport, setShowExport] = useState(false)
-
   const displayKPIs = kpis ?? SEED_KPIS
   const displayInsights = insights ?? SEED_INSIGHTS
   const displaySpend = monthlySpend ?? SEED_MONTHLY_SPEND
-
-  const exportOptions = ['Export as PDF', 'Export as Excel', 'Export as CSV']
 
   return (
     <div className="h-full overflow-y-auto bg-[var(--bg)]">
@@ -30,35 +25,13 @@ export function CommandCentre() {
               Last updated 01 Jul 2025 09:47 · Global Estate
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <button className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)] border border-[var(--border)] transition-colors">
-              <RefreshCw size={14} />
-              <span className="hidden sm:inline">Refresh</span>
-            </button>
-
-            <div className="relative">
-              <button
-                onClick={() => setShowExport((v) => !v)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-[var(--brand-blue)] text-white hover:bg-blue-700 transition-colors"
-              >
-                <Download size={14} />
-                <span>Export</span>
-              </button>
-              {showExport && (
-                <div className="absolute right-0 top-full mt-1 card py-1 w-44 z-10">
-                  {exportOptions.map((opt) => (
-                    <button
-                      key={opt}
-                      onClick={() => setShowExport(false)}
-                      className="w-full text-left px-4 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--bg)] hover:text-[var(--text)] transition-colors"
-                    >
-                      {opt}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+          <button
+            onClick={() => window.print()}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-[var(--brand-blue)] text-white hover:bg-blue-700 transition-colors"
+          >
+            <Download size={14} />
+            Export PDF
+          </button>
         </div>
 
         {/* Proactive insights strip */}
